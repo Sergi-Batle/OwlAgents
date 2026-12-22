@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="OwlAgents.BaseTypes/OwlAgents.BaseTypes.csproj" />
+  <Project Path="OwlAgents.Contracts/OwlAgents.Contracts.csproj" />
+  <Project Path="OwlAgents.Database/OwlAgents.Database.csproj" />
+  <Project Path="OwlAgents.Core/OwlAgents.Core.csproj" />
+  <Project Path="OwlAgents.Api/OwlAgents.Api.csproj" />
+  <Project Path="OwlAgents.Tests/OwlAgents.Tests.csproj" />
+</Solution>

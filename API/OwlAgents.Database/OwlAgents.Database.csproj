@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Acceso a datos del servidor de agentes. Escribe sus tablas propias; además lee y actualiza
+       Description/Value de owl.Skill para la superficie compartida con OwlDesktop. -->
+  <PropertyGroup>
+    <RootNamespace>OwlAgents.Database</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="OwlAgents.Tests" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.1" />
+    <!-- Override SqlClient's transitive dependency with a patched version. -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="9.0.21" />
+    <PackageReference Include="Npgsql" Version="10.0.3" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="9.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="PostgreSql/Migrations/*.sql" />
+  </ItemGroup>
+
+  <ItemGroup>
+
+    <ProjectReference Include="..\OwlAgents.BaseTypes\OwlAgents.BaseTypes.csproj" />
+    <ProjectReference Include="..\OwlAgents.Contracts\OwlAgents.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

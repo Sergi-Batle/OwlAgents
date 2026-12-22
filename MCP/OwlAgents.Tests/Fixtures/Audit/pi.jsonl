@@ -1,0 +1,9 @@
+{"type":"session","version":3,"id":"pi-one","timestamp":"2026-10-03T09:00:00Z","cwd":"C:\\work\\other","parentSession":"C:\\synthetic\\parent.jsonl"}
+{"type":"model_change","id":"p0","parentId":null,"timestamp":"2026-10-03T09:00:01Z","provider":"synthetic","modelId":"synthetic-pi"}
+{"type":"message","id":"p1","parentId":"p0","timestamp":"2026-10-03T09:00:02Z","message":{"role":"user","content":"/skill:mentioned-skill please","timestamp":1791018002000}}
+{"type":"message","id":"p2","parentId":"p1","timestamp":"2026-10-03T09:00:03Z","message":{"role":"assistant","content":[{"type":"toolCall","id":"pi-read","name":"read","arguments":{"path":"C:\\work\\Skills\\pi-skill\\SKILL.md"}}]}}
+{"type":"message","id":"p3","parentId":"p2","timestamp":"2026-10-03T09:00:04Z","message":{"role":"toolResult","toolCallId":"pi-read","toolName":"read","content":[{"type":"text","text":"file missing"}],"isError":true}}
+{"type":"branch_summary","id":"p4","parentId":"p1","timestamp":"2026-10-03T09:00:05Z","summary":"Alternative branch"}
+{"type":"message","id":"p5","parentId":"p4","timestamp":"2026-10-03T09:00:06Z","message":{"role":"assistant","content":[{"type":"toolCall","id":"pi-skill","name":"owl-dev_owl_skill_read","arguments":{"name":"structured-skill"}}]}}
+{"type":"message","id":"p6","parentId":"p5","timestamp":"2026-10-03T09:00:07Z","message":{"role":"toolResult","toolCallId":"pi-skill","toolName":"owl-dev_owl_skill_read","content":[{"type":"text","text":"# Synthetic"}],"isError":false}}
+{"type":"message","id":"p7","parentId":"p6","message":{"role":"assistant","timestamp":1791018008000,"content":[{"type":"toolCall","id":"pi-pending","name":"bash","arguments":{"command":"echo synthetic"}}]}}

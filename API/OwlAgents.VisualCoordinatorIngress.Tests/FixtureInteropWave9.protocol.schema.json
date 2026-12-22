@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:owl:visual:fixture-interop:v1",
+  "title": "Wave9 private stdin/stdout JSON Lines (not HTTP issuance)",
+  "description": "Exactly one object per LF. Duplicate JSON names are forbidden by the implementation (not expressible in JSON Schema). Input line <=16384 characters. Request IDs are unique per process, at most 1024 including start. Private provisioned stdout MUST NOT be logged or persisted. Runtime WS contract is unchanged wave8 and specified separately in FixtureInteropWave9.CONTRACT.md.",
+  "oneOf": [{"$ref":"#/$defs/command"},{"$ref":"#/$defs/event"}],
+  "$defs": {
+    "schema": {"const":"owl.visual.fixture-interop/v1"},
+    "opaque": {"type":"string","pattern":"^[A-Za-z0-9_-]{1,96}$"},
+    "slot": {"type":"string","pattern":"^[A-Za-z0-9_-]{1,32}$"},
+    "requestId": {"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"},
+    "guid": {"type":"string","pattern":"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$","not":{"const":"00000000-0000-0000-0000-000000000000"}},
+    "secret": {"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "bearer": {"type":"string","pattern":"^Bearer [0-9a-f]{64}$"},
+    "wsUrl": {"type":"string","pattern":"^ws://127\\.0\\.0\\.1:[0-9]+/api/v1/agents/visual/[^?#]+\\?workspaceId=[A-Za-z0-9_-]+$"},
+    "runSpec": {
+      "type":"object","additionalProperties":false,
+      "required":["slot","ownerUserId","workspaceId","runId","browserEpoch","targetId","browserContextId","allowSyntheticFrames"],
+      "properties":{"slot":{"$ref":"#/$defs/slot"},"ownerUserId":{"$ref":"#/$defs/opaque"},"workspaceId":{"$ref":"#/$defs/opaque"},"runId":{"$ref":"#/$defs/guid"},"browserEpoch":{"$ref":"#/$defs/opaque"},"targetId":{"$ref":"#/$defs/opaque"},"browserContextId":{"$ref":"#/$defs/opaque"},"allowSyntheticFrames":{"type":"boolean"}}
+    },
+    "command": {"oneOf":[
+      {"type":"object","additionalProperties":false,"required":["schema","op","id","leaseTtlMs","heartbeatTimeoutMs","runs"],"properties":{
+        "schema":{"$ref":"#/$defs/schema"},"op":{"const":"start"},"id":{"$ref":"#/$defs/requestId"},"leaseTtlMs":{"type":"integer","minimum":1000,"maximum":120000},"heartbeatTimeoutMs":{"type":"integer","minimum":250,"maximum":5000},"runs":{"type":"array","minItems":1,"maxItems":2,"items":{"$ref":"#/$defs/runSpec"}}}},
+      {"type":"object","additionalProperties":false,"required":["schema","op","id"],"properties":{"schema":{"$ref":"#/$defs/schema"},"op":{"enum":["ping","inspect","shutdown"]},"id":{"$ref":"#/$defs/requestId"}}},
+      {"type":"object","additionalProperties":false,"required":["schema","op","id","slot"],"properties":{"schema":{"$ref":"#/$defs/schema"},"op":{"const":"revoke"},"id":{"$ref":"#/$defs/requestId"},"slot":{"$ref":"#/$defs/slot"}}}
+    ]},
+    "envelope": {
+      "type":"object","required":["schema","event","sequence","id","sessionId"],
+      "properties":{"schema":{"$ref":"#/$defs/schema"},"event":{"type":"string"},"sequence":{"type":"integer","minimum":1},"id":{"oneOf":[{"$ref":"#/$defs/requestId"},{"type":"null"}]},"sessionId":{"$ref":"#/$defs/guid"}}
+    },
+    "binding": {
+      "type":"object","additionalProperties":false,"required":["ownerUserId","workspaceId","runId","leaseId","generation","browserEpoch","targetId","tabId","browserContextId","coreServerGeneration"],
+      "properties":{"ownerUserId":{"$ref":"#/$defs/opaque"},"workspaceId":{"$ref":"#/$defs/opaque"},"runId":{"$ref":"#/$defs/guid"},"leaseId":{"$ref":"#/$defs/guid"},"generation":{"const":1},"browserEpoch":{"$ref":"#/$defs/opaque"},"targetId":{"$ref":"#/$defs/opaque"},"tabId":{"type":"string","pattern":"^[0-9a-f]{24}$"},"browserContextId":{"$ref":"#/$defs/opaque"},"coreServerGeneration":{"$ref":"#/$defs/guid"}}
+    },
+    "hello": {
+      "type":"object","additionalProperties":false,"required":["op","token","ownerUserId","workspaceId","runId","leaseId","generation","browserEpoch","targetId","tabId","browserContextId","coreServerGeneration"],
+      "properties":{"op":{"const":"hello"},"token":{"$ref":"#/$defs/secret"},"ownerUserId":{"$ref":"#/$defs/opaque"},"workspaceId":{"$ref":"#/$defs/opaque"},"runId":{"$ref":"#/$defs/guid"},"leaseId":{"$ref":"#/$defs/guid"},"generation":{"const":1},"browserEpoch":{"$ref":"#/$defs/opaque"},"targetId":{"$ref":"#/$defs/opaque"},"tabId":{"type":"string","pattern":"^[0-9a-f]{24}$"},"browserContextId":{"$ref":"#/$defs/opaque"},"coreServerGeneration":{"$ref":"#/$defs/guid"}}
+    },
+    "stateTemplate": {
+      "type":"object","additionalProperties":false,"required":["op","runId","leaseId","generation","browserEpoch","targetId","tabId","browserContextId","status","ready","visible","focused","composited","captureRequested"],
+      "properties":{"op":{"const":"state"},"runId":{"$ref":"#/$defs/guid"},"leaseId":{"$ref":"#/$defs/guid"},"generation":{"const":1},"browserEpoch":{"$ref":"#/$defs/opaque"},"targetId":{"$ref":"#/$defs/opaque"},"tabId":{"type":"string","pattern":"^[0-9a-f]{24}$"},"browserContextId":{"$ref":"#/$defs/opaque"},"status":{"const":"Running"},"ready":{"const":false},"visible":{"const":false},"focused":{"const":false},"composited":{"const":false},"captureRequested":{"const":false}}
+    },
+    "lease": {
+      "type":"object","additionalProperties":false,"required":["slot","expiresAt","binding","producer","viewer","state"],
+      "properties":{"slot":{"$ref":"#/$defs/slot"},"expiresAt":{"type":"string","format":"date-time"},"binding":{"$ref":"#/$defs/binding"},
+        "producer":{"type":"object","additionalProperties":false,"required":["url","authorization","hello"],"properties":{"url":{"$ref":"#/$defs/wsUrl"},"authorization":{"$ref":"#/$defs/bearer"},"hello":{"$ref":"#/$defs/hello"}}},
+        "viewer":{"type":"object","additionalProperties":false,"required":["url","authorization"],"properties":{"url":{"$ref":"#/$defs/wsUrl"},"authorization":{"$ref":"#/$defs/bearer"}}},"state":{"$ref":"#/$defs/stateTemplate"}}
+    },
+    "producerState": {
+      "type":"object","additionalProperties":false,"required":["op","runId","leaseId","generation","browserEpoch","targetId","tabId","browserContextId","status","ready","visible","focused","composited","captureRequested"],
+      "properties":{"op":{"const":"state"},"runId":{"$ref":"#/$defs/guid"},"leaseId":{"$ref":"#/$defs/guid"},"generation":{"const":1},"browserEpoch":{"$ref":"#/$defs/opaque"},"targetId":{"$ref":"#/$defs/opaque"},"tabId":{"type":"string","pattern":"^[0-9a-f]{24}$"},"browserContextId":{"$ref":"#/$defs/opaque"},"status":{"enum":["Running","Idle","Blocked","TwoFactor","Preserved","Closed"]},"ready":{"type":"boolean"},"visible":{"type":"boolean"},"focused":{"type":"boolean"},"composited":{"type":"boolean"},"captureRequested":{"type":"boolean"}}
+    },
+    "producerWsText": {"oneOf":[{"$ref":"#/$defs/hello"},{"$ref":"#/$defs/producerState"},{"type":"object","additionalProperties":false,"required":["op","sequence"],"properties":{"op":{"const":"heartbeat"},"sequence":{"type":"integer","minimum":1,"maximum":9223372036854775807}}}]},
+    "producerWsControl": {"oneOf":[
+      {"type":"object","additionalProperties":false,"required":["op"],"properties":{"op":{"const":"accepted"}}},
+      {"type":"object","additionalProperties":false,"required":["op","sequence"],"properties":{"op":{"const":"observed"},"sequence":{"type":"integer","minimum":1}}},
+      {"type":"object","additionalProperties":false,"required":["op","n","maxWidth","maxHeight","maxFps"],"properties":{"op":{"const":"want"},"n":{"const":1},"maxWidth":{"type":"integer","minimum":1,"maximum":1280},"maxHeight":{"type":"integer","minimum":1,"maximum":720},"maxFps":{"type":"integer","minimum":1,"maximum":15}}},
+      {"type":"object","additionalProperties":false,"required":["op","reason"],"properties":{"op":{"const":"stop"},"reason":{"const":"NO_CAPTURE_DEMAND"}}}
+    ]},
+    "viewerWsText": {"oneOf":[
+      {"type":"object","additionalProperties":false,"required":["op","n"],"properties":{"op":{"const":"want"},"n":{"type":"integer","minimum":1,"maximum":8}}},
+      {"type":"object","additionalProperties":false,"required":["op","maxWidth","maxHeight","maxFps"],"properties":{"op":{"const":"config"},"maxWidth":{"type":"integer","minimum":1,"maximum":1280},"maxHeight":{"type":"integer","minimum":1,"maximum":720},"maxFps":{"type":"integer","minimum":1,"maximum":15}}},
+      {"type":"object","additionalProperties":false,"required":["op"],"properties":{"op":{"enum":["pause","resume","keyframe"]}}}
+    ]},
+    "viewerWsControl": {"type":"object","additionalProperties":false,"required":["op","streamState","reason"],"properties":{"op":{"const":"state"},"streamState":{"type":"string"},"reason":{"type":"string"}},"oneOf":[{"properties":{"streamState":{"const":"STALE"},"reason":{"const":"NO_FRAMES_3S"}}},{"properties":{"streamState":{"const":"DENIED_CAPTURE"},"reason":{"const":"CAPTURE_REVOKED"}}}]},
+    "runStatus": {
+      "type":"object","additionalProperties":false,
+      "required":["slot","runId","leaseId","generation","coreServerGeneration","live","coreStatus","coreReason","producerAccepted","observed","ready","visible","focused","coreCaptureAllowed","syntheticFixtureFramesAllowed","viewers","producerReservedOrAttached","activeProducerRequests","activeViewerRequests","acceptedFrames","droppedFrames","sentFrames","captureDemand"],
+      "properties":{"slot":{"$ref":"#/$defs/slot"},"runId":{"$ref":"#/$defs/guid"},"leaseId":{"$ref":"#/$defs/guid"},"generation":{"const":1},"coreServerGeneration":{"$ref":"#/$defs/guid"},"live":{"type":"boolean"},"coreStatus":{"type":["string","null"]},"coreReason":{"type":["string","null"]},"producerAccepted":{"type":"boolean"},"observed":{"type":"boolean"},"ready":{"type":"boolean"},"visible":{"type":"boolean"},"focused":{"type":"boolean"},"coreCaptureAllowed":{"const":false},"syntheticFixtureFramesAllowed":{"type":"boolean"},"viewers":{"type":"integer","minimum":0},"producerReservedOrAttached":{"type":"boolean"},"activeProducerRequests":{"type":"integer","minimum":0},"activeViewerRequests":{"type":"integer","minimum":0},"acceptedFrames":{"type":"integer","minimum":0},"droppedFrames":{"type":"integer","minimum":0},"sentFrames":{"type":"integer","minimum":0},"captureDemand":{"type":"boolean"}}
+    },
+    "event": {"oneOf":[
+      {"allOf":[{"$ref":"#/$defs/envelope"},{"properties":{"event":{"const":"ready"},"processId":{"type":"integer","minimum":1},"processCreatedUtc":{"type":"string","format":"date-time"}},"required":["processId","processCreatedUtc"]}],"unevaluatedProperties":false},
+      {"allOf":[{"$ref":"#/$defs/envelope"},{"properties":{"event":{"const":"provisioned"},"sensitive":{"const":true},"loopbackBaseUrl":{"type":"string","pattern":"^http://127\\.0\\.0\\.1:[0-9]+/$"},"controlTimeoutMs":{"const":5000},"heartbeatTimeoutMs":{"type":"integer","minimum":250,"maximum":5000},"leases":{"type":"array","minItems":1,"maxItems":2,"items":{"$ref":"#/$defs/lease"}}},"required":["sensitive","loopbackBaseUrl","controlTimeoutMs","heartbeatTimeoutMs","leases"]}],"unevaluatedProperties":false},
+      {"allOf":[{"$ref":"#/$defs/envelope"},{"properties":{"event":{"const":"pong"},"remainingMs":{"type":"integer","minimum":0,"maximum":120000}},"required":["remainingMs"]}],"unevaluatedProperties":false},
+      {"allOf":[{"$ref":"#/$defs/envelope"},{"properties":{"event":{"const":"status"},"runs":{"type":"array","maxItems":2,"items":{"$ref":"#/$defs/runStatus"}}},"required":["runs"]}],"unevaluatedProperties":false},
+      {"allOf":[{"$ref":"#/$defs/envelope"},{"properties":{"event":{"const":"revoked"},"slot":{"$ref":"#/$defs/slot"},"terminal":{"const":true},"alreadyTerminal":{"type":"boolean"},"run":{"$ref":"#/$defs/runStatus"}},"required":["slot","terminal","alreadyTerminal","run"]}],"unevaluatedProperties":false},
+      {"allOf":[{"$ref":"#/$defs/envelope"},{"properties":{"event":{"const":"error"},"code":{"enum":["INVALID_INPUT","HOST_FAILURE"]},"terminal":{"const":true}},"required":["code","terminal"]}],"unevaluatedProperties":false},
+      {"allOf":[{"$ref":"#/$defs/envelope"},{"properties":{"event":{"const":"stopped"},"reason":{"enum":["SHUTDOWN","EOF","CONTROL_TIMEOUT","LEASE_EXPIRED","INVALID_INPUT","INIT_TIMEOUT","HOST_FAILURE","CLEANUP_FAILED"]},"listenerClosed":{"type":"boolean"},"runs":{"type":"array","maxItems":2,"items":{"$ref":"#/$defs/runStatus"}}},"required":["reason","listenerClosed","runs"]}],"unevaluatedProperties":false}
+    ]}
+  }
+}

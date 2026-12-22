@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Using Include="Microsoft.AspNetCore.Http" />
+    <Using Include="Microsoft.AspNetCore.Builder" />
+    <Using Include="Microsoft.Extensions.Hosting" />
+    <Using Include="Microsoft.Extensions.DependencyInjection" />
+    <Using Include="Microsoft.Extensions.Configuration" />
+    <Using Include="Microsoft.Extensions.Logging" />
+    <Compile Include="FixtureInteropWave9*.cs" />
+    <ProjectReference Include="..\OwlAgents.Api\OwlAgents.Api.csproj" />
+    <Compile Include="..\OwlAgents.Api\Agents\AgentApiAuthorization.cs" Link="Existing\AgentApiAuthorization.cs" />
+    <Compile Include="..\OwlAgents.VisualEndToEnd.Tests\WirePeers.cs" Link="Existing\WirePeers.cs" />
+    <Compile Include="..\OwlAgents.VisualEndToEnd.Tests\SyntheticJpeg.cs" Link="Existing\SyntheticJpeg.cs" />
+  </ItemGroup>
+</Project>

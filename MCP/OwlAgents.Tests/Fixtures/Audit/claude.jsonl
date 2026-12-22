@@ -1,0 +1,13 @@
+{"type":"queue-operation","sessionId":"claude-one","timestamp":"2026-10-01T09:00:00Z","cwd":"C:\\work\\demo"}
+{"type":"user","uuid":"c1","sessionId":"claude-one","cwd":"C:\\work\\demo","timestamp":"2026-10-01T09:00:01Z","message":{"role":"user","content":"Please use $requested-skill"}}
+{"type":"assistant","uuid":"c2","parentUuid":"c1","sessionId":"claude-one","timestamp":"2026-10-01T09:00:02Z","message":{"role":"assistant","model":"synthetic-model","content":[{"type":"tool_use","id":"skill-call","name":"Skill","input":{"skill":"demo:invoked","args":"check"}}]}}
+{"type":"user","uuid":"c3","timestamp":"2026-10-01T09:00:03Z","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"skill-call","content":"Loaded synthetic skill","is_error":false}]}}
+{"type":"assistant","uuid":"c4","timestamp":"2026-10-01T09:00:04Z","message":{"role":"assistant","content":[{"type":"tool_use","id":"read-call","name":"Read","input":{"file_path":"C:\\work\\Skills\\read-skill\\SKILL.md"}}]}}
+{"type":"user","uuid":"c5","timestamp":"2026-10-01T09:00:05Z","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"read-call","content":"# Synthetic skill\nMention $catalog-item does not prove usage","is_error":false}]}}
+{"type":"assistant","uuid":"c6","timestamp":"2026-10-01T09:00:06Z","message":{"role":"assistant","content":[{"type":"tool_use","id":"fail-call","name":"Bash","input":{"command":"false"}}]}}
+{"type":"user","uuid":"c7","timestamp":"2026-10-01T09:00:07Z","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"fail-call","content":"command failed","is_error":true}]}}
+{"type":"assistant","uuid":"c8","timestamp":"2026-10-01T09:00:08Z","message":{"role":"assistant","content":[{"type":"tool_use","id":"pending-call","name":"Bash","input":{"command":"rg SKILL.md"}}]}}
+{"type":"attachment","timestamp":"2026-10-01T09:00:09Z","attachment":{"type":"skill_listing","content":"$catalog-skill C:\\Skills\\catalog-skill\\SKILL.md","names":["catalog-skill"]}}
+{"type":"future_event","timestamp":"invalid","message":17,"payload":[]}
+[]
+{"type":"broken"

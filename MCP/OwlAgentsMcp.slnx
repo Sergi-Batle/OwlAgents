@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="OwlAgents.Core/OwlAgents.Core.csproj" />
+  <Project Path="../CLI/OwlAgents.Cli/OwlAgents.Cli.csproj" />
+  <Project Path="OwlAgents.Mcp/OwlAgents.Mcp.csproj" />
+  <Project Path="OwlAgents.Tests/OwlAgents.Tests.csproj" />
+</Solution>

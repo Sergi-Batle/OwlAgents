@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Cimiento del servidor de agentes: Data de sesiones/maquinas/workspaces, catalogo de modelos,
+       biblioteca de prompts, enums de estado y Options del runtime. Sin refs internas salvo Owl.Shared. -->
+  <PropertyGroup>
+    <RootNamespace>OwlAgents.BaseTypes</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+
+  </ItemGroup>
+
+</Project>

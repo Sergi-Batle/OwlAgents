@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "owl-agents": {
+      "command": "dotnet",
+      "args": [
+        "/workspace/OwlAgents/artifacts/mcp/OwlAgents.Mcp.dll"
+      ],
+      "protocolVersion": "auto",
+      "directTools": true,
+      "requestTimeoutMs": 600000
+    }
+  }
+}

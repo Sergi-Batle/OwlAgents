@@ -1,0 +1,24 @@
+#!/bin/bash
+set -euo pipefail
+OWL_ROOT="$(cd -- "$(dirname -- "$0")/.." && pwd)"
+export PATH="$PATH:$HOME/.dotnet:$HOME/.local/bin:/opt/homebrew/bin:/opt/homebrew/opt/node@24/bin:/opt/homebrew/opt/postgresql@18/bin:/usr/local/bin"
+export DOTNET_NOLOGO=1
+export ASPNETCORE_ENVIRONMENT="${ASPNETCORE_ENVIRONMENT:-Development}"
+export TMPDIR="$(cd -P "${TMPDIR:-/tmp}" && pwd)"
+cd "$OWL_ROOT"
+OWL_ACTION="${1:-run}"
+if [[ $# -gt 0 ]]; then shift; fi
+case "$OWL_ACTION" in
+ build) exec dotnet build API/OwlAgents.slnx "$@" ;;
+ run) exec dotnet run --project API/OwlAgents.Api --no-launch-profile -- --postgres "$@" ;;
+ watch) exec dotnet watch --project API/OwlAgents.Api run --no-launch-profile -- --postgres "$@" ;;
+ migrate) exec dotnet run --project API/OwlAgents.Api --no-launch-profile -- --postgres --migrate "$@" ;;
+ test) exec dotnet test API/OwlAgents.Tests --filter 'Category!=Integration&Category!=Postgres' "$@" ;;
+ integration) exec python3 scripts/postgres-tests.py "$@" ;;
+ smoke) exec python3 scripts/smoke-api.py "$@" ;;
+ service) exec python3 scripts/service-macos.py "${1:-status}" ;;
+ mcp-register) exec python3 scripts/register-mcp-macos.py ;;
+ mcp-check) exec python3 scripts/check-mcp-macos.py ;;
+ doctor) exec python3 scripts/doctor-macos.py ;;
+ *) echo 'Uso: scripts/owlagents build|run|watch|migrate|test|integration|smoke|doctor|mcp-register|mcp-check|service [install|start|stop|status|logs]' >&2; exit 2 ;;
+esac

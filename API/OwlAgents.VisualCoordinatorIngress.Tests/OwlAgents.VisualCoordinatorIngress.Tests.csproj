@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Standalone wave9 private-stdio executable; preserve the wave8 entry point/suite. -->
+    <Compile Remove="FixtureInteropWave9*.cs" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Using Include="Microsoft.AspNetCore.Http" />
+    <Using Include="Microsoft.AspNetCore.Builder" />
+    <Using Include="Microsoft.Extensions.Hosting" />
+    <Using Include="Microsoft.Extensions.DependencyInjection" />
+    <Using Include="Microsoft.Extensions.Configuration" />
+    <Using Include="Microsoft.Extensions.Logging" />
+    <ProjectReference Include="..\OwlAgents.Api\OwlAgents.Api.csproj" />
+    <Compile Include="..\OwlAgents.Api\Agents\AgentApiAuthorization.cs" Link="Production\AgentApiAuthorization.cs" />
+    <Compile Include="..\OwlAgents.VisualEndToEnd.Tests\WirePeers.cs" Link="ExistingFixture\WirePeers.cs" />
+    <Compile Include="..\OwlAgents.VisualEndToEnd.Tests\SyntheticJpeg.cs" Link="ExistingFixture\SyntheticJpeg.cs" />
+  </ItemGroup>
+</Project>

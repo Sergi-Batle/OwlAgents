@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "owl-agents": {
+      "command": "dotnet",
+      "args": [
+        "/workspace/OwlAgents/artifacts/mcp/OwlAgents.Mcp.dll"
+      ]
+    }
+  }
+}

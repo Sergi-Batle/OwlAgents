@@ -1,0 +1,6 @@
+{"type":"session","version":3,"id":"leaf-root","timestamp":"2026-10-18T12:00:00.000Z","cwd":"C:\\repo\\anon"}
+{"type":"message","id":"m-tool","parentId":"leaf-root","timestamp":"2026-10-18T12:00:01.000Z","message":{"role":"toolResult","toolName":"todo","toolCallId":"call-anon","details":{"action":"create","params":{},"tasks":[{"id":1,"subject":"Tarea anonimizada","status":"pending","activeForm":"anonimizando"}],"nextId":2}}}
+{"type":"message","id":"m-other","parentId":"leaf-root","timestamp":"2026-10-18T12:00:02.000Z","message":{"role":"toolResult","toolName":"todo","details":{"action":"create","params":{},"tasks":[{"id":9,"subject":"Rama inactiva","status":"completed"}],"nextId":10}}}
+{"type":"custom","customType":"rpiv-todo-state","id":"c-state","parentId":"m-tool","timestamp":"2026-10-18T12:00:03.000Z","data":{"action":"update","params":{},"tasks":[{"id":1,"subject":"Tarea anonimizada","status":"in_progress","activeForm":"revisando"}],"nextId":2}}
+{"type":"message","id":"leaf","parentId":"c-state","timestamp":"2026-10-18T12:00:04.000Z","message":{"role":"assistant","content":[{"type":"text","text":"ok"}]}}
+{"not-json"

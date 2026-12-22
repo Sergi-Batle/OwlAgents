@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <!-- In-process offline runner: no VSTest/TestPlatform socket or listener. -->
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Using Include="Microsoft.AspNetCore.Http" />
+    <PackageReference Include="Microsoft.AspNetCore.TestHost" Version="10.0.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <ProjectReference Include="..\OwlAgents.Api\OwlAgents.Api.csproj" />
+    <!-- Exercise the unchanged production policy assertion without changing its visibility. -->
+    <Compile Include="..\OwlAgents.Api\Agents\AgentApiAuthorization.cs" Link="Production\AgentApiAuthorization.cs" />
+  </ItemGroup>
+</Project>

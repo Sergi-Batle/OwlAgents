@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Contrato publico del servidor de agentes (v1): sesiones, proveedores, workspaces, prompts,
+       configuraciones y protocolo del bridge. Fuente unica para MCP, CLI y clientes. -->
+  <PropertyGroup>
+    <RootNamespace>OwlAgents.Contracts</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" Version="11.11.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+
+    <ProjectReference Include="..\OwlAgents.BaseTypes\OwlAgents.BaseTypes.csproj" />
+  </ItemGroup>
+
+</Project>

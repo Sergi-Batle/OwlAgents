@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>OwlAgents.Mcp</RootNamespace>
+    <!-- This project owns the informational suffix; do not append the SDK revision twice. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
+    <PackageReference Include="ModelContextProtocol" Version="2.1.0" />
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.1.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\OwlAgents.Core\OwlAgents.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="OwlAgents.Tests" />
+  </ItemGroup>
+  <Target Name="SetOwlAgentsHostVersion" BeforeTargets="GetAssemblyVersion">
+    <Exec Condition="'$(SourceRevisionId)' == ''" WorkingDirectory="$(MSBuildProjectDirectory)"
+          Command="git rev-parse --short=12 HEAD" ConsoleToMSBuild="true" IgnoreExitCode="true"
+          IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="Low" StandardErrorImportance="Low">
+      <Output TaskParameter="ConsoleOutput" ItemName="_OwlAgentsGitCommit" />
+      <Output TaskParameter="ExitCode" PropertyName="_OwlAgentsGitCommitExit" />
+    </Exec>
+    <Exec Condition="'$(OwlAgentsBuildDirty)' == ''" WorkingDirectory="$(MSBuildProjectDirectory)"
+          Command="git status --porcelain --untracked-files=normal" ConsoleToMSBuild="true" IgnoreExitCode="true"
+          IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="Low" StandardErrorImportance="Low">
+      <Output TaskParameter="ConsoleOutput" ItemName="_OwlAgentsGitStatus" />
+      <Output TaskParameter="ExitCode" PropertyName="_OwlAgentsGitStatusExit" />
+    </Exec>
+    <PropertyGroup>
+      <SourceRevisionId Condition="'$(SourceRevisionId)' == '' and '$(_OwlAgentsGitCommitExit)' == '0'">@(_OwlAgentsGitCommit)</SourceRevisionId>
+      <SourceRevisionId Condition="'$(SourceRevisionId)' == ''">unknown</SourceRevisionId>
+      <OwlAgentsBuildDirty Condition="'$(OwlAgentsBuildDirty)' == '' and '$(_OwlAgentsGitStatusExit)' == '0' and '@(_OwlAgentsGitStatus)' != ''">true</OwlAgentsBuildDirty>
+      <OwlAgentsBuildDirty Condition="'$(OwlAgentsBuildDirty)' == '' and '$(_OwlAgentsGitStatusExit)' == '0'">false</OwlAgentsBuildDirty>
+      <OwlAgentsBuildDirty Condition="'$(OwlAgentsBuildDirty)' == ''">unknown</OwlAgentsBuildDirty>
+      <_OwlAgentsDirtySuffix Condition="'$(OwlAgentsBuildDirty)' == 'true'">.dirty</_OwlAgentsDirtySuffix>
+      <InformationalVersion>$(Version)+$(SourceRevisionId)$(_OwlAgentsDirtySuffix)</InformationalVersion>
+    </PropertyGroup>
+    <ItemGroup>
+      <AssemblyMetadata Include="Commit" Value="$(SourceRevisionId)" />
+      <AssemblyMetadata Include="Dirty" Value="$(OwlAgentsBuildDirty)" />
+    </ItemGroup>
+  </Target>
+</Project>

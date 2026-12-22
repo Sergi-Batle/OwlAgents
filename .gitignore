@@ -1,0 +1,36 @@
+# Build, test and local tooling output
+[Bb]in/
+[Oo]bj/
+[Tt]est[Rr]esults/
+artifacts/
+.artifacts/
+*.trx
+*.log
+*.bak*
+*.borrador*
+*.user
+*.suo
+.vs/
+.idea/
+__pycache__/
+*.py[cod]
+
+# Local configuration and credentials
+appsettings.Development.json
+appsettings.Local.json
+.env*
+!.env.example
+.claude/
+.codex/
+.grok/
+.pi/
+.mcp.json
+mcp-peers.json
+cloud.settings.json
+api-key.txt
+agents-admin-token.txt
+agents-session-token-secret.txt
+secrets.json
+*.dpapi
+*.pfx
+*.pem

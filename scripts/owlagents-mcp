@@ -1,0 +1,27 @@
+#!/bin/bash
+set -euo pipefail
+# Perfil local explicito: no hereda la URL ni la clave de otro dispositivo.
+OWL_CURRENT_DATA="$HOME/Library/Application Support/OwlAgents"
+OWL_LEGACY_DATA="$HOME/Library/Application Support/OwlAgentsMacos"
+OWL_LOCAL_DATA="$OWL_CURRENT_DATA"
+OWL_API_KEY_FILE="$OWL_CURRENT_DATA/api-key.txt"
+if [[ ! -r "$OWL_API_KEY_FILE" && -r "$OWL_LEGACY_DATA/api-key.txt" ]]; then
+    OWL_API_KEY_FILE="$OWL_LEGACY_DATA/api-key.txt"
+fi
+if [[ ! -r "$OWL_API_KEY_FILE" || ! -f "$OWL_LOCAL_DATA/mcp/OwlAgents.Mcp.dll" ]]; then
+    echo 'Falta la instalacion local del MCP OwlAgents o su clave.' >&2
+    exit 1
+fi
+if [[ "${OWL_MCP_RESOLVE_ONLY:-}" == 1 ]]; then
+    printf '%s\n' "$OWL_API_KEY_FILE"
+    exit 0
+fi
+OWL_LOCAL_DOTNET="$HOME/.dotnet/dotnet"
+if [[ ! -x "$OWL_LOCAL_DOTNET" ]]; then OWL_LOCAL_DOTNET="$(command -v dotnet)"; fi
+export OWLAGENTS_API_URL='http://127.0.0.1:5181'
+export OWLAGENTS_API_KEY="$(< "$OWL_API_KEY_FILE")"
+export OWLAGENTS_MACHINE_ID='macos-local'
+export OWLAGENTS_MCP_TRANSPORT='stdio'
+export OWLAGENTS_AUDIT_PI_ROOT="$OWL_LOCAL_DATA/pi-sessions"
+export DOTNET_ROOT="$(dirname -- "$OWL_LOCAL_DOTNET")"
+exec "$OWL_LOCAL_DOTNET" "$OWL_LOCAL_DATA/mcp/OwlAgents.Mcp.dll" "$@"

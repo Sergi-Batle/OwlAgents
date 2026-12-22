@@ -1,0 +1,13 @@
+{"type":"session_meta","timestamp":"2026-10-02T09:00:00Z","payload":{"id":"thread-one","session_id":"root-one","parent_thread_id":"parent-one","cwd":"C:\\work\\demo","base_instructions":{"text":"$catalog-skill should not be usage"}}}
+{"type":"turn_context","timestamp":"2026-10-02T09:00:01Z","payload":{"model":"synthetic-codex","cwd":"C:\\work\\demo\\subdir"}}
+{"type":"response_item","timestamp":"2026-10-02T09:00:02Z","payload":{"type":"message","id":"m1","role":"developer","content":[{"type":"input_text","text":"### Available skills\n$catalog-skill"}]}}
+{"type":"response_item","timestamp":"2026-10-02T09:00:03Z","payload":{"type":"message","id":"m2","role":"assistant","content":[{"type":"output_text","text":"Using $mentioned-skill"}]}}
+{"type":"event_msg","timestamp":"2026-10-02T09:00:03Z","payload":{"type":"agent_message","message":"Using $mentioned-skill"}}
+{"type":"response_item","timestamp":"2026-10-02T09:00:04Z","payload":{"type":"function_call","namespace":"functions","name":"exec_command","call_id":"shell-one","arguments":"{\"cmd\":\"Get-Content C:\\\\work\\\\Skills\\\\shell-skill\\\\SKILL.md\"}"}}
+{"type":"response_item","timestamp":"2026-10-02T09:00:05Z","payload":{"type":"function_call_output","call_id":"shell-one","output":"{\"exit_code\":0,\"output\":\"synthetic text\"}"}}
+{"type":"response_item","timestamp":"2026-10-02T09:00:06Z","payload":{"type":"custom_tool_call","name":"exec","call_id":"code-one","input":"await tools.mcp__owl_dev__owl_skill_read({name: 'nested-skill'});"}}
+{"type":"response_item","timestamp":"2026-10-02T09:00:07Z","payload":{"type":"custom_tool_call_output","call_id":"code-one","output":{"content":[{"type":"text","text":"Process exited with code 5"}]}}}
+{"type":"response_item","timestamp":"2026-10-02T09:00:08Z","payload":{"type":"function_call","name":"future_tool","call_id":"pending","arguments":"not-json"}}
+{"type":"response_item","timestamp":"2026-10-02T09:00:09Z","payload":{"type":"function_call_output","call_id":"orphan","output":"Unknown outcome; error is just prose here"}}
+{"type":"event_msg","timestamp":"2026-10-02T09:00:10Z","payload":{"type":"turn_aborted","reason":"user_cancelled"}}
+{"type":"response_item","timestamp":"2026-10-02T09:00:11Z","payload":{"type":"local_shell_call","id":"legacy-shell","action":{"type":"exec","command":["echo","synthetic"]}}}

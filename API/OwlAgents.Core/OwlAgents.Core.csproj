@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Motor de sesiones: IAgentProvider + capacidades, runtime local, los cuatro managers de CLI
+       (claude / codex app-server / pi RPC / grok ACP), biblioteca de prompts y configuraciones de agente.
+       No conoce Tickets, Jira ni ramas: lo que el host quiera enganchar entra por IAgentSessionObserver. -->
+  <PropertyGroup>
+    <RootNamespace>OwlAgents.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <InternalsVisibleTo Include="OwlAgents.Tests" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.11" />
+  </ItemGroup>
+
+  <ItemGroup>
+
+    <ProjectReference Include="..\OwlAgents.BaseTypes\OwlAgents.BaseTypes.csproj" />
+    <ProjectReference Include="..\OwlAgents.Contracts\OwlAgents.Contracts.csproj" />
+    <ProjectReference Include="..\OwlAgents.Database\OwlAgents.Database.csproj" />
+  </ItemGroup>
+
+</Project>
